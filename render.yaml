@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: online-gaming-platform
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gaming-system-db
+          property: connectionString
+
+databases:
+  - name: gaming-system-db
+    plan: free
+    databaseName: gaming_db
+    user: gamer_admin

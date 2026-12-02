@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcadeVerse — Online Gaming Platform for Kids</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🎮</div>
+      <div>
+        <div class="brand-title">ArcadeVerse</div>
+      </div>
+      <span class="brand-pill">Online Gaming Platform</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-white btn-sm hidden" id="logoutBtn" type="button">🚪 Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth View -->
+    <section id="authSection" class="auth-wrapper">
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <div style="font-size: 2.6rem; margin-bottom: 0.25rem;">🕹️🌈🏆</div>
+        <h1 style="font-size: 1.65rem; color: #ff5e7e; margin-bottom: 0.3rem;">Welcome to ArcadeVerse!</h1>
+        <p style="color: var(--muted); font-size: 0.92rem; font-weight: 700;">
+          Your fun Online Gaming Platform! Play 10 awesome childhood games, collect Gold Coins, and unlock cool badges.
+        </p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="showLoginTab" type="button">🔑 Player Login</button>
+        <button class="tab-btn" id="showRegisterTab" type="button">✨ New Player</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="player@arcadeverse.in" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Secret Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">🚀 Start Playing!</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label for="regName">Your Name</label>
+          <input type="text" id="regName" required placeholder="Aarav Sen" />
+        </div>
+        <div class="form-group">
+          <label for="regTag">Cool Gamer Nickname</label>
+          <input type="text" id="regTag" required placeholder="SuperStar_99" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" required placeholder="aarav@arcadeverse.in" />
+        </div>
+        <div class="form-group">
+          <label for="regRegion">City / Region</label>
+          <input type="text" id="regRegion" value="Kolkata, India" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Create Password (min 6 chars)</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Choose a secret password" />
+        </div>
+        <button class="btn btn-mint btn-full" type="submit">🎁 Join & Get 1,500 Gold Coins!</button>
+      </form>
+    </section>
+
+    <!-- Gaming Dashboard View -->
+    <section id="dashboardSection" class="hidden">
+      <div class="hero-banner">
+        <div>
+          <h1 id="playerHeading" style="font-size: 1.65rem;">Player Lobby</h1>
+          <p id="playerSubtext" style="opacity: 0.95; font-size: 0.95rem; font-weight: 700;"></p>
+        </div>
+        <button class="btn btn-white btn-sm" id="refreshBtn" type="button">🔄 Refresh Scoreboard</button>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="section-header">
+        <h2>🎡 10 Fun Childhood Games</h2>
+        <span style="font-size: 0.88rem; color: #475569; font-weight: 800;">Pick any game below to win Gold Coins & XP!</span>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+
+      <div class="section-header">
+        <h2>🎁 Sticker & Badge Shop (Use Your Gold Coins!)</h2>
+      </div>
+      <div class="store-grid" id="storeGrid"></div>
+
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 style="margin-bottom: 0.85rem; font-size: 1.2rem;">🏅 Your Recent Games</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Score</th>
+                <th>Result</th>
+                <th>Prize</th>
+              </tr>
+            </thead>
+            <tbody id="scoresBody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin-bottom: 0.85rem; font-size: 1.2rem;">🏆 Top Champions</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Level</th>
+                <th>XP</th>
+                <th>Wins</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Game Modal -->
+  <div class="modal-backdrop" id="gameModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="gameModalTitle" style="font-size: 1.35rem; color: #ff5e7e;">Game</h3>
+        <button class="btn btn-primary btn-sm" id="closeGameModal" type="button">✖ Close</button>
+      </div>
+      <div id="gameStage"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toastBox"></div>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/games.js"></script>
+</body>
+</html>
